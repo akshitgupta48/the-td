@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0a0408">
+<title>Velvet Night</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#0a0408;--rose:#ff2d6f;--rose2:#b3124a;--gold:#f3c98b;--ink:#fff4f1;--muted:#c9a3ae;--glass:#ffffff0d;--line:#ffffff1f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:0;width:70vmax;height:70vmax;border-radius:50%;filter:blur(90px);opacity:.38;pointer-events:none}
+body:before{background:var(--rose2);top:-35vmax;left:-25vmax;animation:drift 14s ease-in-out infinite alternate}
+body:after{background:#5b0f35;bottom:-40vmax;right:-30vmax;animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.1)}}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:999px;padding:14px 20px;font-weight:700;letter-spacing:.02em;background:linear-gradient(135deg,var(--rose),var(--rose2));color:#fff;box-shadow:0 8px 28px #ff2d6f40;transition:transform .15s,box-shadow .2s,opacity .2s}
+button:hover:not(:disabled){box-shadow:0 10px 34px #ff2d6f66}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{opacity:.35;cursor:not-allowed}
+button.sec{background:var(--glass);border:1px solid var(--line);box-shadow:none;color:var(--gold)}
+button.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--muted);font-weight:500}
+input{width:100%;padding:14px 18px;border-radius:999px;border:1px solid var(--line);background:var(--glass);outline:none;backdrop-filter:blur(8px)}
+input:focus{border-color:var(--rose)}
+.app{position:relative;z-index:1;max-width:480px;margin:auto;min-height:100vh;padding:calc(env(safe-area-inset-top) + 26px) 16px 28px;display:flex;flex-direction:column;gap:16px}
+header{text-align:center;padding:6px 0 2px}
+.eyebrow{font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+h1{margin:10px 0 4px;font:800 clamp(38px,12vw,56px)/1 Georgia,"Times New Roman",serif;letter-spacing:.06em;background:linear-gradient(180deg,#fff,#ffd0dc 55%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px #ff2d6f66)}
+.tag{font-size:11px;letter-spacing:.3em;color:var(--muted)}
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:20px;backdrop-filter:blur(18px);box-shadow:0 20px 50px #0008;animation:rise .5s cubic-bezier(.2,.8,.25,1) both}
+h2{margin:0 0 12px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.muted{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 14px}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 8px 8px 14px;border-radius:999px;background:#ffffff12;border:1px solid var(--line);font-size:13px}
+.chip button{padding:0 8px;background:none;box-shadow:none;color:var(--rose);font-size:16px;line-height:1}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.levels button{padding:12px 6px;font-size:12px;background:var(--glass);border:1px solid var(--line);box-shadow:none;color:var(--ink);font-weight:600}
+.levels button.on{background:linear-gradient(135deg,var(--rose),var(--rose2));border-color:transparent;box-shadow:0 6px 22px #ff2d6f55}
+.hidden{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.spot{font:700 24px Georgia,serif;margin:4px 0 0}
+.small{padding:9px 14px;font-size:12px}
+.card{position:relative;overflow:hidden;min-height:250px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;padding:30px 22px;border-radius:30px;border:1px solid #ff2d6f66;background:radial-gradient(120% 90% at 50% 0,#6b1038aa,#14060c 70%);box-shadow:0 0 0 1px #ffffff08 inset,0 24px 60px #0009,0 0 60px #ff2d6f22}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff14 48%,transparent 66%);background-size:250% 100%;animation:shine 3.4s ease-in-out infinite;pointer-events:none}
+.card>*{position:relative;z-index:1}
+.card.in{animation:flip .6s cubic-bezier(.16,.8,.22,1) both}
+.card .t{font-size:10px;letter-spacing:.4em;color:var(--gold);text-transform:uppercase}
+.card .e{font-size:50px;line-height:1;filter:drop-shadow(0 6px 18px #ff2d6f88)}
+.card .p{font:600 clamp(20px,5.8vw,26px)/1.3 Georgia,serif}
+.card .h{font-size:12px;color:var(--muted)}
+@keyframes shine{0%{background-position:150% 0}100%{background-position:-150% 0}}
+@keyframes flip{0%{opacity:0;transform:perspective(900px) rotateX(16deg) translateY(14px) scale(.95);filter:blur(6px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.ans{display:grid;gap:10px}
+.ans button{text-align:left;padding:15px 18px;border-radius:18px;font-weight:600;font-size:15px;background:var(--glass);border:1px solid var(--line);box-shadow:none;color:var(--ink);animation:rise .35s both}
+.ans button:hover:not(:disabled){border-color:var(--rose);background:#ff2d6f1f}
+.ans button.pick{background:linear-gradient(135deg,var(--rose),var(--rose2));border-color:transparent}
+.score{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;margin-bottom:8px;border-radius:16px;background:#ffffff0a;border:1px solid var(--line);font-size:14px;transition:.25s}
+.score.turn{border-color:var(--rose);background:#ff2d6f1a}
+.score.up{transform:scale(1.03);border-color:var(--gold)}
+.score b{color:var(--gold)}
+.bar{height:5px;border-radius:9px;background:#ffffff14;margin:6px 0 0;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));width:0;transition:width .5s}
+.prize{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;margin-bottom:10px;border-radius:18px;background:#ffffff0a;border:1px solid var(--line)}
+.prize b{display:block;font-size:15px}.prize small{color:var(--muted);font-size:12px}
+.prize button{padding:10px 16px;font-size:12px}
+.logo{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:22px;background:radial-gradient(circle at 35% 30%,#ff6a96,#b3124a 70%);box-shadow:0 0 22px #ff2d6f99,inset 0 0 8px #ffffff55;animation:logo 2.2s ease-in-out infinite alternate}
+@keyframes logo{from{transform:scale(.95) rotate(-6deg)}to{transform:scale(1.08) rotate(6deg)}}
+footer{text-align:center;font-size:11px;color:#9a7480;padding:4px}
+#ov{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;cursor:pointer;background:radial-gradient(circle,#7a0f3dee,#0a0408f7);backdrop-filter:blur(8px)}
+#ov.on{display:flex;animation:fade .3s both}
+#ov .e{font-size:84px;animation:beat .8s ease-in-out infinite alternate}
+#ov .t{font:700 24px Georgia,serif}
+#ov .s{color:var(--muted);font-size:13px;max-width:30ch}
+#ov .tm{font:800 54px Georgia,serif;color:var(--gold)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes beat{from{transform:scale(.92)}to{transform:scale(1.18)}}
+.fx{position:fixed;z-index:60;pointer-events:none;font-size:26px;animation:fl 1.9s ease-out forwards;filter:drop-shadow(0 2px 10px #ff2d6f99)}
+@keyframes fl{0%{opacity:0;transform:translateY(10px) scale(.5) rotate(-12deg)}20%{opacity:1}100%{opacity:0;transform:translateY(-150px) scale(1.3) rotate(18deg)}}
+.vig{position:fixed;inset:0;z-index:55;pointer-events:none;background:radial-gradient(circle,#ff2d6f00 35%,#ff2d6f66 100%);animation:vg 1.4s both}
+@keyframes vg{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.codebox{font:800 40px Georgia,serif;letter-spacing:.3em;text-align:center;color:var(--gold);padding:14px;border-radius:20px;border:1px dashed var(--rose);background:#ff2d6f14;margin:10px 0}
+.pl{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:#ffffff0a;border:1px solid var(--line);margin-bottom:8px;font-size:15px}
+.pl .dot{width:9px;height:9px;border-radius:50%;background:#44d17a;box-shadow:0 0 10px #44d17a}
+.pl.wait{opacity:.55}.pl.wait .dot{background:#888;box-shadow:none}
+.err{color:#ff8fae;font-size:13px;min-height:18px;text-align:center;margin:8px 0 0}
+.wait-note{text-align:center;color:var(--muted);font-size:13px;padding:6px}
+.ans button:disabled{opacity:.75}
+label.age{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.5;margin:12px 0}
+label.age input{width:20px;height:20px;flex:0 0 auto;accent-color:var(--rose)}
+</style>
+</head>
+<body>
+<main class="app">
+<header><div class="eyebrow">Truth • Desire • Reward</div><h1>VELVET NIGHT</h1><div class="tag">TWO PHONES · ONE NIGHT</div></header>
+
+<section id="gate" class="panel">
+<h2>Adults only</h2>
+<p class="muted">Velvet Night is a flirty game for two consenting adults. Either of you can skip anything at any time.</p>
+<label class="age"><input type="checkbox" id="ageOk"> I am 18 or older, and my partner and I both agree to play.</label>
+<div id="nameRow" class="hidden"><input id="nameInput" maxlength="18" placeholder="Your name (browser testing)" aria-label="Your name"></div>
+<button id="enterBtn" style="width:100%;margin-top:12px" disabled>Enter</button>
+<div class="err" id="gateErr"></div>
+</section>
+
+<section id="home" class="panel hidden">
+<h2>Start or join a night</h2>
+<button id="createBtn" style="width:100%">Create a room 🔥</button>
+<p class="muted" style="text-align:center;margin:16px 0 10px">or enter your partner's code</p>
+<div class="row"><input id="codeInput" maxlength="8" placeholder="ROOM CODE" autocapitalize="characters" style="text-align:center;letter-spacing:.2em" aria-label="Room code"><button id="joinBtn" class="sec" style="flex:0 0 auto">Join</button></div>
+<div class="err" id="homeErr"></div>
+</section>
+
+<section id="lobby" class="panel hidden">
+<h2>Your room</h2>
+<div class="codebox" id="codeShow">-----</div>
+<div class="row" style="margin-bottom:14px"><button class="sec" id="shareBtn">Send to partner ✈️</button><button class="sec" id="copyBtn">Copy code</button></div>
+<div id="lobbyPlayers"></div>
+<div id="levelBlock">
+<h2 style="margin-top:16px">Heat level</h2>
+<div class="levels" id="levels"><button data-l="0" class="on">Tender 🌹</button><button data-l="1">Passionate 🔥</button><button data-l="2">Bold 😈</button></div>
+</div>
+<p class="muted" id="lobbyNote"></p>
+<button id="startBtn" style="width:100%" disabled>Start the night</button>
+<button class="ghost" id="leaveBtn" style="width:100%;margin-top:10px">Leave room</button>
+<div class="err" id="lobbyErr"></div>
+</section>
+
+<section id="game" class="hidden">
+<div class="top"><div><div class="eyebrow">In the spotlight</div><div class="spot" id="who">--</div></div><button class="sec small" id="soundBtn">♫ ON</button></div>
+<div class="card" id="card"></div>
+<div class="ans" id="ans"></div>
+<div id="actions" class="row"></div>
+<div class="panel">
+<div class="top"><h2 style="margin:0;display:flex;align-items:center;gap:10px"><span class="logo">😈</span>Passion Points</h2></div>
+<div id="scores" style="margin-top:12px"></div>
+</div>
+<button class="sec" id="prizeBtn">Rewards 🎁</button>
+<button class="ghost" id="leaveBtn2">Leave room</button>
+<div class="err" id="gameErr"></div>
+</section>
+
+<section id="prizePanel" class="panel hidden">
+<div class="top"><h2 style="margin:0">Your rewards</h2><button class="ghost small" id="closePrize">Close</button></div>
+<p class="muted" id="prizeBal" style="margin-top:12px"></p>
+<div id="prizeBody"></div>
+<p class="muted">A satisfied answer is worth 5 points. Both partners must be happy; either can say stop at any time.</p>
+</section>
+
+<footer>Adults only (18+) · Consent and comfort always come first</footer>
+</main>
+<div id="ov"><div class="e" id="ovE"></div><div class="t" id="ovT"></div><div class="s" id="ovS"></div><div class="tm hidden" id="ovTm"></div></div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const tgw=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
+if(tgw){try{tgw.ready();tgw.expand();tgw.setHeaderColor&&tgw.setHeaderColor("#0a0408");tgw.setBackgroundColor&&tgw.setBackgroundColor("#0a0408")}catch(e){}}
+
+let token=null,uid=null,myName="",code=null,st=null,es=null,cfg={bot:"",prizes:[],browserOk:false};
+let lastFx=-1,lastOv=-1,sound=true,tmr=null,errT=null;
+
+// ---------- audio ----------
+let ac=null;
+function actx(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!ac)ac=new C();if(ac.state==="suspended")ac.resume();return ac}
+function tones(l,type="triangle",v=.03,s=.11){if(!sound)return;try{const c=actx();if(!c)return;const n=c.currentTime;l.forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,n+i*s);g.gain.setValueAtTime(.0001,n+i*s);g.gain.exponentialRampToValueAtTime(v,n+i*s+.03);g.gain.exponentialRampToValueAtTime(.0001,n+i*s+.22);o.connect(g);g.connect(c.destination);o.start(n+i*s);o.stop(n+i*s+.24)})}catch(e){}}
+function glide(f1,f2,d=.5,type="sine",v=.05,delay=0){if(!sound)return;try{const c=actx();if(!c)return;const n=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.06);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+d+.02)}catch(e){}}
+function say(text,lang,pitch,rate){if(!sound||!("speechSynthesis" in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.pitch=pitch;u.rate=rate;u.volume=1;const v=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith(lang.slice(0,2).toLowerCase()));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const S={
+click:()=>tones([520],"sine",.04),
+good:()=>tones([659,784,988,1318],"triangle",.035,.1),
+bad:()=>tones([330,262,220],"sawtooth",.02,.14),
+whisper:()=>tones([220,247,262,247],"sine",.03,.14),
+swoon:()=>tones([392,494,587,784,988],"triangle",.03,.1),
+prize:()=>tones([523,659,784,1046,1318,1568],"triangle",.035,.09),
+sensual:()=>{pick([()=>tones([440,392,330,294],"sine",.03,.16),()=>tones([220,247,262,247],"sine",.03,.14),()=>tones([392,494,587,784,988]),()=>tones([92,74,92,74],"sine",.07,.32),()=>tones([660,880,1046])])()},
+ohLaLa:()=>{glide(420,640,.28,"sine",.05);glide(640,380,.34,"sine",.05,.3);glide(380,720,.3,"sine",.05,.7);say("Ooh la la!","fr-FR",1.35,.8)},
+wowh:()=>{glide(300,900,.5,"triangle",.05);say("Wowh!","en-US",1.25,.9)}
+};
+function hearts(s,n=9){for(let i=0;i<n;i++){const el=document.createElement("span");el.className="fx";el.textContent=pick(s);el.style.left=(8+Math.random()*84)+"vw";el.style.top=(55+Math.random()*28)+"vh";el.style.animationDelay=(Math.random()*.4)+"s";document.body.appendChild(el);setTimeout(()=>el.remove(),2400)}}
+function vig(){const g=document.createElement("div");g.className="vig";document.body.appendChild(g);setTimeout(()=>g.remove(),1500)}
+function playFx(t){
+switch(t){
+case"start":S.swoon();break;
+case"ask":S.click();break;
+case"pick":S.whisper();break;
+case"whisper":S.whisper();S.ohLaLa();break;
+case"yes":S.whisper();S.wowh();break;
+case"good":S.good();hearts(["💖","✨","🌹"]);vig();break;
+case"bad":S.bad();break;
+case"sensual":S.sensual();vig();hearts(["💋","🌹","🍷","🔥","❤️‍🔥"]);break;
+case"prize":S.prize();vig();hearts(["💋","❤️‍🔥","💖","🌙"],14);break;
+default:S.click()}
+}
+
+// ---------- api ----------
+async function api(path,body){
+const r=await fetch(path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+let j={};try{j=await r.json()}catch(e){}
+if(!r.ok)throw new Error(j.error||"Something went wrong");return j;
+}
+function flash(id,msg){const el=$(id);if(!el)return;el.textContent=msg;clearTimeout(errT);errT=setTimeout(()=>el.textContent="",4000)}
+async function act(type,extra={}){try{await api("/api/act",{token,code,type,...extra})}catch(e){flash("gameErr",e.message);flash("lobbyErr",e.message)}}
+
+// ---------- screens ----------
+function show(id){["gate","home","lobby","game","prizePanel"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+
+// ---------- gate ----------
+function gateReady(){
+const needName=!tgw;
+$("nameRow").classList.toggle("hidden",!needName);
+$("enterBtn").disabled=!($("ageOk").checked&&(!needName||$("nameInput").value.trim().length>0));
+}
+$("ageOk").onchange=gateReady;$("nameInput").oninput=gateReady;
+$("enterBtn").onclick=async()=>{
+$("gateErr").textContent="";
+try{
+let bid=localStorage.getItem("vn_uid");if(!bid){bid=Math.random().toString(36).slice(2,12);localStorage.setItem("vn_uid",bid)}
+const nm=tgw?"":$("nameInput").value.trim();
+const s=await api("/api/session",{initData:tgw?tgw.initData:"",uid:bid,name:nm});
+token=s.token;uid=s.uid;myName=s.name;
+try{localStorage.setItem("vn_age","1");if(nm)localStorage.setItem("vn_name",nm)}catch(e){}
+const urlRoom=(new URLSearchParams(location.search).get("room")||(tgw&&tgw.initDataUnsafe&&tgw.initDataUnsafe.start_param)||"").toUpperCase();
+const saved=(()=>{try{return localStorage.getItem("vn_room")||""}catch(e){return""}})();
+const target=urlRoom||saved;
+if(target){try{await joinRoom(target);return}catch(e){if(urlRoom)flash("homeErr",e.message)}}
+show("home");
+}catch(e){$("gateErr").textContent=e.message}
+};
+
+// ---------- rooms ----------
+async function joinRoom(c){
+c=c.trim().toUpperCase();
+await api("/api/room/join",{token,code:c});
+connect(c);
+}
+function connect(c){
+code=c;try{localStorage.setItem("vn_room",c)}catch(e){}
+if(es)es.close();
+es=new EventSource("/api/events?token="+encodeURIComponent(token)+"&code="+encodeURIComponent(c));
+es.onmessage=ev=>{st=JSON.parse(ev.data);handle()};
+es.onerror=()=>{if(es.readyState===2){leave(true)}};
+}
+function leave(silent){
+if(es){es.close();es=null}code=null;st=null;lastFx=-1;lastOv=-1;
+try{localStorage.removeItem("vn_room")}catch(e){}
+$("ov").classList.remove("on");if(tmr){clearInterval(tmr);tmr=null}
+show("home");if(!silent)S.click();
+}
+$("createBtn").onclick=async()=>{try{const r=await api("/api/room/create",{token});await joinRoom(r.code)}catch(e){flash("homeErr",e.message)}};
+$("joinBtn").onclick=async()=>{try{await joinRoom($("codeInput").value)}catch(e){flash("homeErr",e.message)}};
+$("leaveBtn").onclick=()=>leave();$("leaveBtn2").onclick=()=>leave();
+$("shareBtn").onclick=()=>{
+const link=cfg.bot?`https://t.me/${cfg.bot}?start=${code}`:"";
+const text=`Join me on Velvet Night 😈 Room code: ${code}`;
+if(tgw&&link){tgw.openTelegramLink("https://t.me/share/url?url="+encodeURIComponent(link)+"&text="+encodeURIComponent(text))}
+else if(navigator.share){navigator.share({text:text+(link?"\n"+link:"")}).catch(()=>{})}
+else{navigator.clipboard&&navigator.clipboard.writeText(text+(link?"\n"+link:""));flash("lobbyErr","Copied")}
+};
+$("copyBtn").onclick=()=>{try{navigator.clipboard.writeText(code);flash("lobbyErr","Code copied")}catch(e){flash("lobbyErr",code)}};
+$("levels").onclick=e=>{const b=e.target.closest("button[data-l]");if(!b)return;act("setLevel",{level:+b.dataset.l})};
+$("startBtn").onclick=()=>act("start");
+$("soundBtn").onclick=()=>{sound=!sound;$("soundBtn").textContent="♫ "+(sound?"ON":"OFF");if(sound)S.click()};
+$("prizeBtn").onclick=()=>{renderPrizes();show("prizePanel")};
+$("closePrize").onclick=()=>show("game");
+
+// ---------- state handling ----------
+function handle(){
+if(!st)return;
+if(lastFx===-1){lastFx=st.fx.seq;lastOv=st.overlay?st.overlay.seq:0}
+else{
+if(st.fx.seq!==lastFx){lastFx=st.fx.seq;playFx(st.fx.type)}
+if(st.overlay&&st.overlay.seq!==lastOv){lastOv=st.overlay.seq;showOverlay(st.overlay)}
+}
+render();
+}
+const me=()=>st.players.find(p=>p.uid===uid);
+const nameOf=u=>(st.players.find(p=>p.uid===u)||{name:"Partner"}).name;
+
+function setCard(type,emo,text,hint){
+const c=$("card");c.innerHTML="";
+const t=document.createElement("div");t.className="t";t.textContent=type;
+const e=document.createElement("div");e.className="e";e.textContent=emo;
+const p=document.createElement("div");p.className="p";p.textContent=text;
+c.append(t,e,p);
+if(hint){const h=document.createElement("div");h.className="h";h.textContent=hint;c.appendChild(h)}
+const key=type+"|"+text;if(c.dataset.k!==key){c.dataset.k=key;c.classList.remove("in");void c.offsetWidth;c.classList.add("in")}
+}
+function mkBtn(label,fn,cls){const b=document.createElement("button");b.textContent=label;if(cls)b.className=cls;b.onclick=fn;return b}
+
+function renderLobby(){
+$("codeShow").textContent=st.code;
+const box=$("lobbyPlayers");box.innerHTML="";
+st.players.forEach(p=>{const d=document.createElement("div");d.className="pl";const dot=document.createElement("span");dot.className="dot";const n=document.createElement("span");n.textContent=p.name+(p.uid===st.host?" (host)":"")+(p.uid===uid?" · you":"");d.append(dot,n);box.appendChild(d)});
+if(st.players.length<2){const d=document.createElement("div");d.className="pl wait";const dot=document.createElement("span");dot.className="dot";const n=document.createElement("span");n.textContent="Waiting for your partner…";d.append(dot,n);box.appendChild(d)}
+const host=st.host===uid;
+document.querySelectorAll("#levels button").forEach(b=>{b.classList.toggle("on",+b.dataset.l===st.level);b.disabled=!host});
+$("startBtn").classList.toggle("hidden",!host);
+$("startBtn").disabled=st.players.length<2;
+$("lobbyNote").textContent=host?(st.players.length<2?"Send the code to your partner. You can start once they join.":"Both here. Pick a heat level and start."):"Waiting for the host to start the night…";
+}
+
+function render(){
+if(st.phase==="lobby"){show("lobby");renderLobby();return}
+if($("prizePanel").classList.contains("hidden"))show("game");else renderPrizes();
+const active=st.players[st.turn],other=st.players[(st.turn+1)%2];
+const iActive=active.uid===uid,iJudge=other&&other.uid===uid;
+$("who").textContent=active.name+"'s turn";
+const ans=$("ans"),act_=$("actions");ans.innerHTML="";act_.innerHTML="";
+if(st.phase==="ready"){
+setCard("VELVET NIGHT","❤️‍🔥",iActive?"Your turn. Ready for a truth?":active.name+" is up. Get ready…",iActive?"Answer honestly. Your partner decides if they're satisfied.":"");
+if(iActive)act_.appendChild(mkBtn("Ask me a truth 💋",()=>act("ask")));
+else act_.innerHTML='<div class="wait-note" style="flex:1">Waiting for '+esc(active.name)+'…</div>';
+}else if(st.phase==="question"){
+setCard("TRUTH · "+active.name.toUpperCase(),"💋",st.question,iActive?"Choose your answer":"Waiting for "+active.name+" to answer");
+st.options.forEach((o,i)=>{const b=mkBtn(o,()=>act("answer",{index:i}));b.style.animationDelay=(i*.07)+"s";if(!iActive)b.disabled=true;ans.appendChild(b)});
+}else if(st.phase==="judge"){
+setCard("JUDGE · "+other.name.toUpperCase(),"👀",active.name+": "+st.options[st.picked],iJudge?other.name+", are you satisfied?":"Waiting for "+other.name+" to decide");
+if(iJudge){act_.appendChild(mkBtn("Satisfied ✓ +5",()=>act("judge",{ok:true})));act_.appendChild(mkBtn("Not convinced ✗",()=>act("judge",{ok:false}),"sec"))}
+else act_.innerHTML='<div class="wait-note" style="flex:1">Your partner is deciding…</div>';
+}else if(st.phase==="dare"){
+setCard("DARE TIME · "+active.name.toUpperCase(),"🔥",st.dare,iActive?"Not comfortable? Skip, no pressure.":"Watch "+active.name+" take the dare 😈");
+if(iActive){act_.appendChild(mkBtn("Dare done ✓",()=>act("dare",{done:true})));act_.appendChild(mkBtn("Skip",()=>act("dare",{done:false}),"sec"))}
+}else if(st.phase==="result"){
+if(st.result&&st.result.kind==="good")setCard("SATISFIED","🌹","+5 Passion Points for "+active.name,"They now have "+(st.scores[active.uid]||0)+" points");
+else setCard("NEXT DESIRE","❤️‍🔥",st.result&&st.result.done?"Dare done. Nicely played.":"Dare skipped. No pressure.","");
+act_.appendChild(mkBtn("Next truth 💋",()=>act("next")));
+}
+board();
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function board(){
+const r=$("scores");r.innerHTML="";const max=Math.max(100,...st.players.map(p=>st.scores[p.uid]||0));
+const active=st.players[st.turn];
+st.players.slice().sort((a,b)=>(st.scores[b.uid]||0)-(st.scores[a.uid]||0)).forEach(p=>{
+const d=document.createElement("div");d.className="score"+(p.uid===active.uid?" turn":"");
+const l=document.createElement("div");l.style.flex="1";
+const top=document.createElement("div");top.style.cssText="display:flex;justify-content:space-between";
+const n=document.createElement("span");n.textContent=p.name+(p.uid===uid?" (you)":"");
+const s=document.createElement("b");s.textContent=(st.scores[p.uid]||0)+" 😈";top.append(n,s);
+const bar=document.createElement("div");bar.className="bar";const i=document.createElement("i");bar.appendChild(i);
+l.append(top,bar);d.appendChild(l);r.appendChild(d);requestAnimationFrame(()=>i.style.width=Math.min(100,(st.scores[p.uid]||0)/max*100)+"%");
+});
+}
+
+function renderPrizes(){
+if(!st)return;
+const pts=st.scores[uid]||0;$("prizeBal").textContent="You have "+pts+" passion points.";
+const b=$("prizeBody");b.innerHTML="";
+cfg.prizes.forEach((z,i)=>{
+const d=document.createElement("div");d.className="prize";
+const l=document.createElement("div");const n=document.createElement("b");n.textContent=z.e+" "+z.n;const s=document.createElement("small");s.textContent=z.c+" points";l.append(n,s);
+const r=mkBtn("Redeem",()=>act("redeem",{index:i}));r.disabled=pts<z.c;d.append(l,r);b.appendChild(d);
+});
+}
+
+// ---------- reward overlay ----------
+function showOverlay(o){
+const z=cfg.prizes[o.prize];if(!z)return;
+$("ovE").textContent=z.e;$("ovT").textContent=o.name+" claims: "+z.n;$("ovS").textContent=z.s+" (tap to close)";
+$("ov").classList.add("on");
+const tm=$("ovTm");if(tmr){clearInterval(tmr);tmr=null}
+if(z.time){let l=z.time;tm.classList.remove("hidden");tm.textContent=l+"s";tmr=setInterval(()=>{l--;tm.textContent=l>0?l+"s":"Time's up 💋";if(l<=0){clearInterval(tmr);tmr=null;S.swoon()}},1000)}else tm.classList.add("hidden");
+}
+$("ov").onclick=()=>{$("ov").classList.remove("on");if(tmr){clearInterval(tmr);tmr=null}};
+
+// ---------- boot ----------
+(async()=>{
+try{cfg=await (await fetch("/api/config")).json()}catch(e){}
+try{if(localStorage.getItem("vn_name"))$("nameInput").value=localStorage.getItem("vn_name");if(localStorage.getItem("vn_age")==="1")$("ageOk").checked=true}catch(e){}
+gateReady();
+if(!tgw&&!cfg.browserOk){$("gateErr").textContent="Please open Velvet Night from Telegram.";$("enterBtn").disabled=true;$("ageOk").disabled=true}
+})();
+})();
+</script>
+</body>
+</html>
