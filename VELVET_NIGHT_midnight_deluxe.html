@@ -1,0 +1,309 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16050b">
+<title>Velvet Night — Midnight Deluxe</title>
+<style>
+:root{--bg:#16050b;--panel:#2b0b17;--panel2:#3d1020;--gold:#e6be7a;--gold2:#ffe4b5;--pink:#e03e6b;--crimson:#9e193a;--ink:#fff2ee;--muted:#d9b3bd;--line:#7d3348}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#63162e 0,#16050b 62%);color:var(--ink);font-family:Georgia,serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:1px solid #b57b5c;border-radius:14px;padding:12px 16px;background:linear-gradient(135deg,#f0cf92,#c28b48);color:#240812;font-weight:bold;box-shadow:0 6px 20px #0007}button.secondary{background:#381120;color:var(--gold2);border-color:#96435a;box-shadow:none}button.ghost{background:transparent;color:var(--muted);border-color:var(--line);box-shadow:none}
+button:active{transform:scale(.98)}input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#1c070f;color:var(--ink);outline:none}
+.app{max-width:520px;margin:auto;min-height:100vh;padding:22px 16px 30px;display:flex;flex-direction:column;gap:16px}
+header{text-align:center;padding:12px 0 4px}.eyebrow{color:var(--gold);letter-spacing:.32em;font:11px Arial,sans-serif;text-transform:uppercase}
+h1{font-size:clamp(32px,9vw,48px);letter-spacing:.08em;margin:8px 0 4px;color:var(--gold2);text-shadow:0 3px 28px #e03e6b66}
+.subtitle{font:11px Arial,sans-serif;letter-spacing:.22em;color:var(--muted)}
+.panel{background:linear-gradient(145deg,#3d1122e6,#210913f2);border:1px solid #8a3a50;border-radius:22px;padding:18px;box-shadow:0 18px 42px #0007}
+h2{font-size:20px;color:var(--gold2);margin:0 0 12px}.muted{color:var(--muted);font:13px/1.5 Arial,sans-serif}
+.row{display:flex;gap:9px}.row>*{min-width:0;flex:1}.players{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.player{border:1px solid var(--line);background:#1f0811;border-radius:30px;padding:8px 12px;font:13px Arial,sans-serif;color:var(--ink)}
+.player button{padding:0 0 0 8px;background:none;border:0;box-shadow:none;color:var(--gold);font-size:16px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.levels button{padding:11px 5px;font:12px Arial,sans-serif}.levels button.active{outline:2px solid var(--gold2);background:linear-gradient(135deg,#e03e6b,#9e193a);color:#fff;border-color:#ff85a6}
+.hidden{display:none!important}.card{min-height:265px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;padding:28px 20px;border-radius:24px;border:1px solid var(--gold);background:radial-gradient(circle at 50% 0,#85203e,#2b0b17 68%);box-shadow:inset 0 0 45px #e03e6b24,0 16px 40px #0008}
+.card .type{font:11px Arial,sans-serif;letter-spacing:.35em;color:var(--gold2)}.card .prompt{font-size:clamp(22px,6vw,30px);line-height:1.28}.card .hint{font:12px Arial,sans-serif;color:var(--muted)}
+.big{font-size:56px;color:var(--gold2);line-height:1}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.actions button{min-height:48px}
+.scorelist{display:grid;gap:8px}.score{display:flex;justify-content:space-between;align-items:center;background:#1d0710;border:1px solid var(--line);padding:10px 12px;border-radius:12px;font:14px Arial,sans-serif}.score strong{color:var(--gold2)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}.smallbtn{padding:8px 10px;font:12px Arial,sans-serif}
+.wheelwrap{display:grid;place-items:center;gap:12px}.wheel{width:210px;height:210px;border-radius:50%;border:7px solid var(--gold);background:conic-gradient(#8a1f3d 0 60deg,#360d1c 60deg 120deg,#b82e54 120deg 180deg,#360d1c 180deg 240deg,#8a1f3d 240deg 300deg,#360d1c 300deg);display:grid;place-items:center;box-shadow:0 0 34px #e03e6b55;transition:transform 1.6s cubic-bezier(.12,.75,.2,1)}
+.wheel span{font-size:18px;color:var(--gold2);text-shadow:0 2px 8px #000}
+footer{text-align:center;font:11px Arial,sans-serif;color:#b0848e;padding:6px}
+
+/* Velvet motion design: passionate, bold, and deeply romantic */
+@keyframes panelEnter{0%{opacity:0;transform:translateY(18px) scale(.985);filter:blur(5px)}65%{opacity:1;filter:blur(0)}100%{transform:translateY(0) scale(1)}}
+@keyframes cardReveal{0%{opacity:0;transform:perspective(900px) rotateX(13deg) rotateY(-7deg) scale(.94);filter:blur(7px)}65%{opacity:1;filter:blur(0)}100%{transform:perspective(900px) rotateX(0) rotateY(0) scale(1)}}
+@keyframes shimmer{0%{background-position:-180% 0}100%{background-position:180% 0}}
+@keyframes sparklePop{0%{opacity:0;transform:scale(.25) rotate(-35deg)}45%{opacity:1;transform:scale(1.25) rotate(12deg)}100%{opacity:0;transform:scale(.7) rotate(45deg)}}
+@keyframes softPulse{0%,100%{box-shadow:0 0 0 0 #e03e6b00,0 16px 38px #0007}50%{box-shadow:0 0 0 6px #e03e6b26,0 16px 44px #e03e6b33}}
+@keyframes wheelGlow{0%,100%{filter:drop-shadow(0 0 6px #e03e6b44)}50%{filter:drop-shadow(0 0 20px #e03e6bcc)}}
+@keyframes buttonFlash{0%{box-shadow:0 0 0 0 #ffe4b500}40%{box-shadow:0 0 0 7px #ffe4b52a}100%{box-shadow:0 0 0 0 #ffe4b500}}
+.panel.entering,.card.entering{animation:panelEnter .48s cubic-bezier(.2,.75,.25,1) both}
+.card.reveal{animation:cardReveal .62s cubic-bezier(.16,.8,.22,1) both,softPulse 1.2s ease .55s 1}
+.card{position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,#ffe4b522 48%,transparent 70%);background-size:220% 100%;animation:shimmer 2.8s ease-in-out infinite}
+.card>*{position:relative;z-index:1}
+.big.pop{animation:sparklePop .65s ease both}
+button.flash{animation:buttonFlash .5s ease}
+.wheel.spinning{animation:wheelGlow .7s ease-in-out infinite}
+.score{transition:transform .25s ease,border-color .25s ease}
+.score.updated{transform:scale(1.025);border-color:var(--gold)}
+#game{animation:panelEnter .45s ease both}
+#setup,#wheelPanel{transition:opacity .25s ease,transform .25s ease}
+
+/* Romance transitions: bold passion & devotion, tap to skip */
+#love{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;cursor:pointer;background:radial-gradient(circle,#6b1631eb,#16050bf7);backdrop-filter:blur(4px)}
+#love.on{display:flex;animation:loveIn 2.1s ease both}
+.lstage{position:relative;width:min(86vw,340px);height:180px}
+.lstage>span{position:absolute;left:50%;top:50%;font-size:58px;line-height:1;margin:-29px 0 0 -29px;filter:drop-shadow(0 4px 14px #0009)}
+#lcap{font-size:20px;font-style:italic;color:var(--gold2);text-align:center;padding:0 22px;text-shadow:0 2px 16px #000;animation:capIn .6s .25s both}
+.l-mv{animation:lmv .7s cubic-bezier(.2,.9,.3,1.15) var(--d) both}
+.l-mvout{animation:lmv .8s cubic-bezier(.2,.9,.3,1.15) var(--d) both,lfo .25s .8s forwards}
+.l-arc{animation:larc .8s ease-in-out var(--d) both}
+.l-pop{animation:lpop .5s cubic-bezier(.2,1.6,.4,1) var(--d) both}
+.l-up{animation:lup 1.15s ease-out var(--d) both}
+.l-beat{animation:lbeat .45s ease-in-out var(--d) infinite alternate both}
+@keyframes loveIn{0%{opacity:0}12%{opacity:1}85%{opacity:1}100%{opacity:0}}
+@keyframes capIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes lmv{from{transform:translate(var(--fx),var(--fy));opacity:0}to{transform:translate(var(--x),var(--y));opacity:1}}
+@keyframes lfo{to{opacity:0}}
+@keyframes larc{0%{transform:translate(var(--fx),var(--fy)) scale(.4);opacity:0}15%{opacity:1}50%{transform:translate(calc((var(--fx) + var(--x))/2),calc((var(--fy) + var(--y))/2 - 62px)) scale(1.25) rotate(-14deg)}100%{transform:translate(var(--x),var(--y)) scale(.75);opacity:1}}
+@keyframes lpop{0%{transform:translate(var(--x),var(--y)) scale(0);opacity:0}60%{transform:translate(var(--x),var(--y)) scale(1.38);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1);opacity:1}}
+@keyframes lup{0%{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}25%{opacity:1}100%{transform:translate(var(--x),calc(var(--y) - 115px)) scale(1.05);opacity:0}}
+@keyframes lbeat{from{transform:translate(var(--x),var(--y)) scale(.92)}to{transform:translate(var(--x),var(--y)) scale(1.22)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+@media(min-width:600px){.app{padding-top:34px}}
+
+/* Adult character roster + cinematic intimacy effects */
+.roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.char{border:1px solid #8a3a50;border-radius:16px;padding:12px;background:linear-gradient(145deg,#32101f,#1d0710);color:var(--ink);text-align:left;box-shadow:none;min-height:94px}
+.char.active{border-color:var(--gold2);outline:2px solid #e6be7a55;background:linear-gradient(145deg,#69203a,#2b0b17)}
+.char .avatar{font-size:28px;display:block;margin-bottom:5px}.char strong{display:block;color:var(--gold2);font-size:14px}.char small{display:block;color:var(--muted);font:11px/1.35 Arial,sans-serif;margin-top:4px}
+#characterLine{font:italic 14px/1.45 Georgia,serif;color:var(--gold2);text-align:center;margin:4px 0 12px}
+.fx-heart{position:fixed;z-index:60;pointer-events:none;font-size:24px;animation:floatHeart 1.6s ease-out forwards;filter:drop-shadow(0 2px 8px #e03e6b88)}
+@keyframes floatHeart{0%{opacity:0;transform:translateY(10px) scale(.5) rotate(-12deg)}20%{opacity:1}100%{opacity:0;transform:translateY(-130px) scale(1.3) rotate(18deg)}}
+
+
+/* Midnight deluxe polish */
+.character-stage{position:relative;overflow:hidden;border:1px solid #a75a70;border-radius:20px;padding:15px;margin:10px 0 14px;background:radial-gradient(ellipse at 50% -20%,#a33255 0,#3a1023 55%,#1c0710 100%);text-align:center;box-shadow:inset 0 0 35px #e03e6b22}
+.character-stage:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,#e6be7a22,transparent,#e03e6b22,transparent);animation:stageTurn 12s linear infinite}
+.character-stage>*{position:relative;z-index:1}
+@keyframes stageTurn{to{transform:rotate(360deg)}}
+.portrait{width:92px;height:92px;margin:0 auto 9px;border-radius:50%;display:grid;place-items:center;font-size:48px;border:2px solid var(--gold);background:radial-gradient(circle at 35% 25%,#ffe4b5,#b83a61 48%,#310d1c 78%);box-shadow:0 0 25px #e03e6b66, inset 0 0 16px #fff5;animation:portraitPulse 3s ease-in-out infinite}
+@keyframes portraitPulse{50%{transform:scale(1.045);box-shadow:0 0 38px #e03e6b99,inset 0 0 16px #fff7}}
+.character-stage .quote{font:italic 15px/1.45 Georgia,serif;color:var(--gold2);margin:6px auto;max-width:32ch}
+.character-stage .tag{font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.voice-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}.voice-row button{padding:10px 8px;font-size:12px}
+.char{transition:transform .2s ease,box-shadow .2s ease}.char:active{transform:scale(.97)}
+#love{overflow:hidden}#love:before{content:"✦  ·  ✧  ·  ✦";position:absolute;top:12%;color:#ffe4b577;letter-spacing:1.1em;font-size:18px;animation:capIn 1s both}
+
+</style>
+</head>
+<body>
+<main class="app">
+<header><div class="eyebrow">Pure Passion • Deep Devotion • Bold Desire</div><h1>VELVET NIGHT</h1><div class="subtitle">LOVE · LUST · CONFESSION · DARE</div></header>
+
+<section id="setup" class="panel">
+<h2>Gather your lovers & players</h2>
+<p class="muted">Add at least two players. Turn up the heat, confess your deepest feelings, and let sparks fly.</p>
+<div class="row"><input id="nameInput" maxlength="18" placeholder="Lover or player name" aria-label="Player name"><button id="addBtn">Add</button></div>
+<div id="players" class="players"></div>
+<h2 style="margin-top:18px">Choose your heat level</h2>
+<div class="levels" id="levels">
+<button data-level="0" class="active">Tender Love</button><button data-level="1">Passionate</button><button data-level="2">Bold & Spicy 🔥</button>
+</div>
+<p class="muted" style="margin:10px 0 16px">Bold & Spicy brings unapologetic romance, flirty tension, and fearless affection -- anyone can skip a card anytime.</p>
+
+<h2 style="margin-top:18px">Choose your adult character</h2>
+<p class="muted">All characters are fictional adults (24+). Pick a companion for the evening.</p>
+<div class="roster" id="characterRoster"></div>
+
+<div class="row"><button class="secondary" id="pairBtn">Pair mode: OFF</button><button class="secondary" id="orderBtn">Order: Circle</button></div>
+<button class="secondary" id="loveBtn" style="width:100%;margin-top:9px">Romance animations: ON</button>
+<button id="startBtn" style="width:100%;margin-top:14px">Ignite the night 🔥</button>
+</section>
+
+<section id="game" class="hidden">
+<div class="topline"><div><div class="eyebrow">In the spotlight</div><h2 id="currentPlayer" style="margin:4px 0 0">--</h2></div><button class="secondary smallbtn" id="soundBtn">♫ Sound: ON</button></div>
+<div class="character-stage" aria-live="polite">
+  <div class="portrait" id="activePortrait">🌹</div>
+  <div class="tag" id="activeCharacterTag">Warm romantic · 26+</div>
+  <div id="characterLine" class="quote">Your chosen companion is ready…</div>
+ </div>
+ <div class="voice-row"><button class="secondary" id="voiceBtn">♫ Hear character line</button><button class="secondary" id="complimentBtn">✧ Sweet compliment</button></div>
+ <div class="card" id="card"><div class="type">VELVET NIGHT</div><div class="big">❤️‍🔥</div><div class="prompt">Ready to surrender to your first card?</div><div class="hint">Choose Truth, Dare or Mystery</div></div>
+<div class="actions">
+<button id="truthBtn">Truth 💋</button><button id="dareBtn">Dare 🔥</button>
+<button class="secondary" id="mysteryBtn">Mystery 😈</button><button class="secondary" id="wheelBtn">Spin wheel</button>
+</div>
+<div class="panel">
+<div class="topline"><h2>Passion Scoreboard</h2><button class="ghost smallbtn" id="resetBtn">Reset scores</button></div>
+<div class="scorelist" id="scores"></div>
+</div>
+<div class="row"><button class="secondary" id="skipBtn">Skip card</button><button id="doneBtn">Complete +1 ❤️</button></div>
+<button class="ghost" id="backBtn">← Players & settings</button>
+</section>
+
+<section id="wheelPanel" class="panel hidden">
+<div class="topline"><h2>Wheel of Desire</h2><button class="ghost smallbtn" id="closeWheel">Close</button></div>
+<div class="wheelwrap"><div class="wheel" id="wheel"><span>🔥 VELVET 🔥</span></div><button id="spinBtn">Spin for a lover</button><div id="wheelResult" class="muted">Let fate choose who takes the heat next.</div></div>
+</section>
+<footer>Midnight Deluxe · Fictional adult characters (24+) · Consent, comfort and opt-outs always come first</footer>
+</main>
+<div id="love" aria-hidden="true"><div class="lstage" id="lstage"></div><div id="lcap"></div></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const prompts={
+truth:[
+["Have you ever accidentally sent a sext to the wrong person?","Who would you like to sext right now?","Who in your contact list would you most want us to have a threesome with?","What's your favorite body part of mine?","What's your biggest roleplay fantasy?","Who was the first person you had a crush on?","Where's the most romantic place you would love to share a private moment?","Have you ever had a sex dream about me?","What's the weirdest thing anyone has ever said to you during sex?"],
+["What's the weirdest thing you've ever said to anyone during sex?","Would you like to make a sex tape with me?","Would you rather do a pole dance or a striptease?","What part of my body would you like to lick right now?","How many one-night stands have you had?","Have you ever put a sexy selfie on social media?","What's your biggest turn-on when you think about me?","If I gave you whipped cream right now, what would you do with it?","What's the dirtiest thing you'd like me to do to you?","Do you think my best friend is hot?","How soon after meeting someone have you slept with them for the first time?","Have you ever broken a bed during sex?","Would you rather only sext for the rest of your life, or only have phone sex?","What common turn-off really turns you on?","When did you first realize you were attracted to me?","Have you ever faked an orgasm?","Have you ever faked an orgasm... with me?","Have you ever slept with a co-worker?","Would you want a threesome with me and my best friend?","Would you want a threesome with me and your best friend?","What's the craziest thing you've done in a sex dream?","Have you ever been turned on at work?...What happened?...And what did you do about it?","Have you ever been to a sex club?...Would you like to?","When was the last time I turned you on?"],
+["Is there a sex toy you'd like to try on me?","Have you ever injured yourself during sex?","Have you ever had sex in a public place?","When was the last time you touched yourself?...What were you thinking about?","Would you rather be dominant or submissive?","Have you ever fallen asleep during sex?","Have you ever been to a strip club?","Has anyone ever walked in on you during sex?","Would you rather only use your tongue or only use your fingers?","What's your favorite thing about my body?","Would you rather only have morning sex for the rest of your life, or never have morning sex again?","What was your first sexual fantasy?","Have you ever tried swinging or partner swapping...Would you like to?","Which celebrity would you like to see me make out with?","Would you like to watch me make out with my best friend?","Would you like to watch me make out with your best friend?","How would you describe my sexual personality?","What's your favorite memory of us having sex?...Is there anything that could have made it even better?","What's the sexiest gift I could give you?","What's the sexiest gift you'd like to give me?","Have you ever kept a relationship secret?","What's your most romantic memory of me?","Have you ever experimented with people of different genders?"]
+],
+dare:[
+["Show your partner the last X-rated clip you watched.","Put an ice cube in your underwear for one minute.","Perform a sexy belly dance for your partner.","Blindfold your partner and guide them around your body using only touch.","Undress your partner using only your teeth.","Clean the house naked.","Go about your normal day but with no underwear on.","Give your partner a massage, blindfolded.","Remove your partner's underwear using only your feet.","Use each other as a human plate -- whipped cream, chocolate sauce, whatever takes your fancy!"],
+["Share a fantasy that your loved one's never heard before.","Handcuff your partner and treat them to their favorite turn-ons.","Read an erotic bedtime story out loud.","Set up a nude photo shoot and capture your favorite poses.","Go skinny dipping in your local river or lake.","Sext your partner during work.","Touch yourselves while your partner watches.","Give your partner a lap dance.","Pick one part of your body and have your partner focus all their attention there.","Choose a place you've never had sex and take your partner there.","Draw a picture with whipped cream on your partner's body....Then lick it off.","Try a new pick-up line on your partner.","Re-enact an X-rated version of your first kiss.","Choose your fantasy orgy guests from your partner's contact list.","Play the rest of the game naked."],
+["Feed your partner using only your mouth.","Give your significant other a full-body massage.","Act out the first time you slept.","Have sex in a new part of the house for the first time.","Kiss your partner passionately, like the climax of a movie.","Perform a sexy pole dance with a broom or a mop.","Use body paint to turn each other into a work of art.","Twerk to the sexiest song you can think of.","Confess your kinky guilty pleasure and try it together.","Let your partner dress you up, then direct you in a striptease.","Challenge your loved one to a sexy pillow fight","Spell out what you want to do to your partner using only emojis.","Pretend you work at a phone sex line and have your partner call in.","Blindfold yourself and guess which part of your partner's body you're touching.","Hide chocolate or candy in your clothes and have your significant other find it.","Send a sexy selfie when they least expect it.","Balance an ice cube on your belly button for as long as you can bear it."],
+["Whisper your boldest romantic confession directly into the other player's ear.","Give the other player a slow, passionate kiss on the neck or collarbone.","Feed the other player a sweet treat or sip of a drink while maintaining unbroken eye contact.","Pull the other player onto your lap or close against you for the rest of this round."],
+["Give the other player a breathless, movie-worthy kiss that leaves no doubt how much you want them.","Let the other player trace a secret message on your skin with their fingertips--guess what it says.","Demonstrate your best seductive look and tell the other player what you want them to do next.","Share a slow, intimate dance with zero music--just closeness, breath, and touch."]
+],
+mystery:[
+["Wild Desire 😈: Trade a fearless confession for a slow kiss--both players must participate.","Temptation Card 🍒: Feed each other something sweet or share a lingering kiss with eyes closed.","Fever Pitch 🥵: Hold each other close for 30 seconds while whispering everything you adore about one another.","Spice & Devotion 🌶️: Choose a partner to give you a sensual shoulder or neck massage for one full minute."]
+]
+};
+let players=[],scores={},current=0,level=0,pair=false,randomOrder=false,sound=true,lastType="truth",lastPrompt="",spinning=false;
+ const characters=[
+  {id:"aria",name:"Aria",age:26,emoji:"🌹",style:"Warm romantic",bio:"A thoughtful artist who loves slow dances and heartfelt compliments.",line:"Come closer. I want this moment to last."},
+  {id:"leo",name:"Leo",age:28,emoji:"🥀",style:"Confident charmer",bio:"A witty musician with a playful smile and a talent for teasing.",line:"I was hoping you'd choose me tonight."},
+  {id:"mira",name:"Mira",age:25,emoji:"🌙",style:"Mysterious flirt",bio:"A night-owl poet who prefers subtle glances and whispered secrets.",line:"Some things are better said softly…"},
+  {id:"noah",name:"Noah",age:29,emoji:"🔥",style:"Bold romantic",bio:"An adventurous chef who believes chemistry starts with laughter.",line:"Let's make this evening unforgettable."}
+ ];
+ let selectedCharacter="aria";
+ function renderCharacters(){
+  const root=$("characterRoster");if(!root)return;root.innerHTML="";
+  characters.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="char"+(c.id===selectedCharacter?" active":"");
+   const av=document.createElement("span");av.className="avatar";av.textContent=c.emoji;
+   const n=document.createElement("strong");n.textContent=c.name+" · "+c.age+"+";
+   const st=document.createElement("small");st.textContent=c.style+" — "+c.bio;
+   b.append(av,n,st);b.onclick=()=>{selectedCharacter=c.id;renderCharacters();updateCharacterLine();fx("sparkle")};root.appendChild(b);
+  });
+ }
+ function character(){return characters.find(c=>c.id===selectedCharacter)||characters[0]}
+ function updateCharacterLine(){const c=character();const el=$("characterLine");if(el)el.textContent=c.name+": “"+c.line+"”";const portrait=$("activePortrait"),tag=$("activeCharacterTag");if(portrait)portrait.textContent=c.emoji;if(tag)tag.textContent=c.style+" · "+c.age+"+"}
+ function speakLine(text){if(!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.88;u.pitch=.96;u.volume=.9;const voices=speechSynthesis.getVoices();const preferred=voices.find(v=>/en-IN|en-GB|en-US/i.test(v.lang));if(preferred)u.voice=preferred;speechSynthesis.speak(u)}catch(e){}}
+ const compliments=["Your smile could make midnight feel like sunrise.","I love how comfortable it feels to be close to you.","You make an ordinary moment feel unforgettable.","That look in your eyes is dangerously charming.","Tonight, you have my full attention."];
+
+ function fx(kind){
+  if(!sound)return;
+  try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),now=ctx.currentTime;
+   const notes=kind==="kiss"?[660,880,1046]:kind==="heartbeat"?[92,74,92]:kind==="sparkle"?[880,1174,1396]:[523,659];
+   notes.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=kind==="heartbeat"?"sine":"triangle";o.frequency.setValueAtTime(f,now+i*.11);g.gain.setValueAtTime(.0001,now+i*.11);g.gain.exponentialRampToValueAtTime(kind==="heartbeat"?.055:.025,now+i*.11+.025);g.gain.exponentialRampToValueAtTime(.0001,now+i*.11+.19);o.connect(g);g.connect(ctx.destination);o.start(now+i*.11);o.stop(now+i*.11+.21)});
+   setTimeout(()=>ctx.close(),900);
+  }catch(e){}
+ }
+ function visualBurst(symbol="💗"){
+  for(let i=0;i<7;i++){const el=document.createElement("span");el.className="fx-heart";el.textContent=symbol;el.style.left=(12+Math.random()*76)+"vw";el.style.top=(58+Math.random()*24)+"vh";el.style.animationDelay=(Math.random()*.25)+"s";document.body.appendChild(el);setTimeout(()=>el.remove(),2100)}
+ }
+
+function beep(freq=520,duration=.09){if(!sound)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;o.type="sine";g.gain.value=.045;o.connect(g);g.connect(c.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);o.stop(c.currentTime+duration);o.onended=()=>c.close()}catch(e){}}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let loveOn=true,sceneT=[],sceneCb=null;
+
+// Complete requested emoji set (including U+1F336 + U+FE0F rendered as 🌶️)
+const ALL_NEW_EMOJIS = ["🍆","🍌","🍑","🌮","🍒","🌶️","🌽","🍜","😈","🥵","🤤","👅","💦","🔥"];
+
+// [emoji, motion, fromX, fromY, toX, toY, delay(s), size(px)]
+const SC={
+kiss:[["😍","mv",-190,0,-85,0,0],["😘","mv",190,0,85,0,0],["💋","arc",-85,0,85,0,.35,50],["🥵","pop",0,0,85,0,1.0,58],["🔥","up",0,0,75,-30,1.1,34],["💦","up",0,0,115,-20,1.25,30]],
+cheek:[["😈","mv",-190,0,-34,0,0],["🤤","mv",190,0,34,0,0],["🍒","pop",0,0,0,-30,.8,42],["🌶️","pop",0,0,34,0,.9,56],["🔥","up",0,0,10,-50,1,32],["💦","up",0,0,50,-40,1.2,30]],
+hug:[["🥰","mvout",-200,10,-26,10,0],["😍","mvout",200,10,26,10,0],["❤️‍🔥","pop",0,0,0,0,.8,88],["🔥","beat",0,0,0,-82,1,38],["🍑","up",0,0,-75,0,1.1,32],["🍒","up",0,0,75,0,1.25,32]],
+hands:[["😈","mvout",-200,0,-65,0,0],["🥵","mvout",200,0,65,0,0],["👅","pop",0,0,0,0,.8,72],["💦","up",0,0,0,-32,1,36],["🍆","up",0,0,-48,-10,1.2,30],["🍑","up",0,0,48,-10,1.3,30]],
+wink:[["😈","pop",0,0,-70,0,0,86],["🔥","pop",0,0,-130,-44,.3,32],["🌶️","pop",0,0,-20,-54,.45,30],["🍌","arc",-40,0,120,0,.55,44],["🤤","pop",0,0,120,0,1.15,58],["💦","up",0,0,120,-30,1.25,30]],
+flower:[["😘","mv",-190,0,-95,0,0],["😍","mv",190,0,95,0,0],["🌮","arc",-95,0,95,10,.4,44],["🍜","pop",0,0,95,38,1.05,38],["🌽","up",0,0,100,-30,1.2,30],["🔥","up",0,0,70,-20,1.35,30]],
+heartrain:[["❤️‍🔥","beat",0,0,0,0,0,92]]
+};
+
+function playScene(kind,cb){
+const L=$("love");
+if(!loveOn||!SC[kind]||(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)){cb&&cb();return}
+sceneT.forEach(clearTimeout);sceneT=[];
+const a=active(),o=players.filter(p=>p!==a),b=o.length?pick(o):"you";
+const caps={
+  kiss:a+" pulls "+b+" in for a breathless, fiery kiss 🔥",
+  cheek:a+" turns up the spice and teases "+b+" 🌶️😈",
+  hug:a+" and "+b+" melt into pure love and passion ❤️‍🔥",
+  hands:a+" and "+b+" surrender to bold temptation 🥵💦",
+  wink:a+" gives "+b+" a wicked, irresistible look 😈🤤",
+  flower:a+" serves "+b+" a hot midnight craving 🍜🌮🔥",
+  heartrain:"Overflowing with love, heat & desire 🔥❤️‍🔥"
+};
+const items=SC[kind].slice();
+ const companion=character();
+ if(kind==="kiss"||kind==="hug")fx(kind==="kiss"?"kiss":"heartbeat"); else fx("sparkle");
+ visualBurst(kind==="kiss"?"💋":"💗");
+if(kind==="heartrain"){
+  const burstPool=["❤️‍🔥","💖",...ALL_NEW_EMOJIS];
+  for(let i=0;i<16;i++){
+    items.push([pick(burstPool),"up",0,0,Math.round(Math.random()*290-145),Math.round(Math.random()*45+15),+(Math.random()*.9).toFixed(2),26+Math.round(Math.random()*16)]);
+  }
+}
+const st=$("lstage");st.innerHTML="";
+items.forEach(([e,k,fx,fy,x,y,d,s])=>{const el=document.createElement("span");el.textContent=e;el.className="l-"+k;el.style.cssText="--fx:"+fx+"px;--fy:"+fy+"px;--x:"+x+"px;--y:"+y+"px;--d:"+d+"s"+(s?";font-size:"+s+"px;margin:"+(-s/2)+"px 0 0 "+(-s/2)+"px":"");st.appendChild(el)});
+$("lcap").textContent=caps[kind];
+L.classList.remove("on");void L.offsetWidth;L.classList.add("on");
+sceneCb=cb||null;
+const runCb=()=>{if(sceneCb){const f=sceneCb;sceneCb=null;f()}};
+const fin=()=>{L.classList.remove("on");sceneT.forEach(clearTimeout);sceneT=[];runCb()};
+L.onclick=fin;
+sceneT=[setTimeout(runCb,1250),setTimeout(fin,2100)];
+beep(880,.12);
+}
+
+$("loveBtn").onclick=()=>{loveOn=!loveOn;$("loveBtn").textContent="Romance animations: "+(loveOn?"ON":"OFF");beep()};
+function save(){try{localStorage.setItem("velvetPlayers",JSON.stringify(players))}catch(e){}}
+function animateCard(){const c=$("card");c.classList.remove("reveal");void c.offsetWidth;c.classList.add("reveal");const b=c.querySelector(".big");if(b){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")}}
+function flashButton(el){if(!el)return;el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}
+function animatePanel(el){if(!el)return;el.classList.remove("entering");void el.offsetWidth;el.classList.add("entering")}
+function renderPlayers(){$("players").innerHTML="";players.forEach((p,i)=>{const el=document.createElement("span");el.className="player";el.textContent=p+" ";const b=document.createElement("button");b.textContent="×";b.setAttribute("aria-label","Remove "+p);b.onclick=()=>{players.splice(i,1);delete scores[p];if(current>=players.length)current=0;save();renderPlayers()};el.appendChild(b);$("players").appendChild(el)});$("pairBtn").textContent="Pair mode: "+(pair?"ON":"OFF")}
+function addPlayer(){const n=$("nameInput").value.trim();if(!n||players.length>=12||players.some(p=>p.toLowerCase()===n.toLowerCase()))return;players.push(n);scores[n]=0;$("nameInput").value="";save();renderPlayers()}
+function showGame(on){$("setup").classList.toggle("hidden",on);$("game").classList.toggle("hidden",!on);$("wheelPanel").classList.add("hidden");animatePanel(on?$("game"):$("setup"))}
+function active(){return players[current]||"Lover"}
+function updateScores(){$("scores").innerHTML="";players.slice().sort((a,b)=>scores[b]-scores[a]).forEach((p,i)=>{const d=document.createElement("div");d.className="score";const n=document.createElement("span");n.textContent=(i+1)+". "+p;const s=document.createElement("strong");s.textContent=(scores[p]||0)+" ❤️";d.append(n,s);$("scores").appendChild(d)})}
+function updateTurn(){$("currentPlayer").textContent=active()+"'s turn";updateScores()}
+function choose(type){playScene(type==="truth"?pick(["hands","flower","cheek"]):type==="dare"?pick(["kiss","wink","cheek","flower"]):pick(["heartrain","kiss","hug"]),()=>chooseNow(type))}
+function chooseNow(type){
+  const pool=prompts[type][level]||prompts[type][0];
+  const item=pool[Math.floor(Math.random()*pool.length)];
+  lastType=type;lastPrompt=item;
+  $("card").innerHTML="";
+  const t=document.createElement("div");t.className="type";t.textContent=type==="mystery"?"MYSTERY DESIRE":type.toUpperCase();
+  const star=document.createElement("div");star.className="big";
+  star.textContent=type==="truth"?pick(["💋","🍒","🥵"]):type==="dare"?pick(["🔥","🌶️","😈"]):pick(["❤️‍🔥","💦","🍑"]);
+  const p=document.createElement("div");p.className="prompt";p.textContent=item;
+  const h=document.createElement("div");h.className="hint";h.textContent="Lean into the romance -- you can skip any card anytime.";
+  $("card").append(t,star,p,h);
+  animateCard();
+  beep(type==="dare"?660:540);fx(type==="dare"?"kiss":"sparkle");
+}
+function next(){if(players.length<2)return;if(randomOrder){let n=current;while(n===current&&players.length>1)n=Math.floor(Math.random()*players.length);current=n}else current=(current+1)%players.length;updateTurn();$("card").innerHTML='<div class="type">NEXT DESIRE</div><div class="big">❤️‍🔥</div><div class="prompt">Choose a card for '+active()+'.</div><div class="hint">Truth 💋 · Dare 🔥 · Mystery 😈</div>'}
+$("addBtn").onclick=addPlayer;$("nameInput").addEventListener("keydown",e=>{if(e.key==="Enter")addPlayer()});
+$("levels").onclick=e=>{const b=e.target.closest("button[data-level]");if(!b)return;level=+b.dataset.level;document.querySelectorAll("#levels button").forEach(x=>x.classList.toggle("active",x===b));beep()};
+$("pairBtn").onclick=()=>{pair=!pair;$("pairBtn").textContent="Pair mode: "+(pair?"ON":"OFF");beep()};
+$("orderBtn").onclick=()=>{randomOrder=!randomOrder;$("orderBtn").textContent="Order: "+(randomOrder?"Random":"Circle")};
+$("startBtn").onclick=()=>{if(players.length<2){alert("Add at least two lovers or players to begin.");return}players.forEach(p=>scores[p]=0);current=0;showGame(true);updateTurn();updateCharacterLine();fx("sparkle");beep(740)};
+$("truthBtn").onclick=()=>{flashButton($("truthBtn"));choose("truth")};$("dareBtn").onclick=()=>{flashButton($("dareBtn"));choose("dare")};$("mysteryBtn").onclick=()=>{flashButton($("mysteryBtn"));choose("mystery")};
+$("doneBtn").onclick=()=>{if(!lastPrompt)return;scores[active()]=(scores[active()]||0)+1;playScene(pick(["hug","hands","heartrain"]),null);updateScores();next();lastPrompt="";beep(780);fx("heartbeat");visualBurst("❤️‍🔥")};
+$("skipBtn").onclick=()=>{lastPrompt="";next();beep(300)};
+$("resetBtn").onclick=()=>{players.forEach(p=>scores[p]=0);updateScores();beep(420)};
+$("backBtn").onclick=()=>showGame(false);
+$("soundBtn").onclick=()=>{sound=!sound;$("soundBtn").textContent="♫ Sound: "+(sound?"ON":"OFF");if(sound)beep()};
+$("voiceBtn").onclick=()=>{const c=character();speakLine(c.name+" says: "+c.line);visualBurst("💗");};
+$("complimentBtn").onclick=()=>{const line=pick(compliments);$("characterLine").textContent=character().name+": “"+line+"”";speakLine(line);fx("sparkle");visualBurst("✨")};
+$("wheelBtn").onclick=()=>{$("wheelPanel").classList.remove("hidden");animatePanel($("wheelPanel"));$("wheelResult").textContent="Let fate choose who takes the heat next.";};
+$("closeWheel").onclick=()=>$("wheelPanel").classList.add("hidden");
+$("spinBtn").onclick=()=>{if(spinning||!players.length)return;spinning=true;$("wheel").classList.add("spinning");flashButton($("spinBtn"));const idx=Math.floor(Math.random()*players.length),deg=1440+idx*360/players.length+Math.random()*40;$("wheel").style.transform="rotate("+deg+"deg)";beep(440,.15);setTimeout(()=>{current=idx;updateTurn();$("wheelResult").textContent="Desire chose: "+active()+"! 🔥";spinning=false;$("wheel").classList.remove("spinning");beep(820,.18)},1650)};
+try{const saved=JSON.parse(localStorage.getItem("velvetPlayers")||"[]");if(Array.isArray(saved))players=saved.filter(x=>typeof x==="string").slice(0,12);players.forEach(p=>scores[p]=0)}catch(e){}
+renderPlayers();renderCharacters();updateCharacterLine();
+})();
+</script>
+</body>
+</html>
